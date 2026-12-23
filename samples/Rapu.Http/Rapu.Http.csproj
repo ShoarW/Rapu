@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Sample: the engine behind ASP.NET Core, with the JSON API (Api/) built on top. It uses the Rapu library's
+       public API only (no InternalsVisibleTo), so it shows everything another host or framework needs.
+       `DocSearch serve` runs it. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Rapu.Http</RootNamespace>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\dotnet\Rapu\Rapu.csproj" />
+  </ItemGroup>
+
+</Project>

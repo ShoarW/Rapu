@@ -1,0 +1,23 @@
+{
+  "fields": {
+    "title": 2.5,
+    "body": 1
+  },
+  "boost": {
+    "field": "reviews",
+    "weight": 1.5,
+    "scale": "log"
+  },
+  "categoryMatch": {
+    "fields": ["aisle", "shelf", "section", "subsection"],
+    "weight": 1000
+  },
+  "titleMatch": {
+    "weight": 50
+  },
+  "phrase": {
+    "weight": 3,
+    "distance": 4,
+    "window": 30
+  }
+}

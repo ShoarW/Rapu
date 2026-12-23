@@ -1,0 +1,13 @@
+#nullable enable
+Rapu.DocInput.Vector.get -> float[]?
+Rapu.DocInput.Vector.set -> void
+Rapu.FacetFilter.Negate -> bool
+Rapu.FacetQuery.Exclude(string! field) -> Rapu.FacetFilter!
+Rapu.Hit.GroupTotal -> int
+Rapu.Hit.VectorScore -> float
+Rapu.SearchIndex.VectorDims.get -> int
+Rapu.SearchOptions.DistinctField -> string?
+Rapu.SearchOptions.DistinctMax -> int
+Rapu.SearchOptions.HybridWeight -> double
+Rapu.SearchOptions.Vector -> float[]?
+Rapu.SearchOptions.VectorProbes -> int

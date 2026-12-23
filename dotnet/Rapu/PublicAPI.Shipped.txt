@@ -1,0 +1,522 @@
+#nullable enable
+Rapu.Boost
+Rapu.Boost.<Clone>$() -> Rapu.Boost!
+Rapu.Boost.Boost(string! field, double weight = 1, Rapu.BoostScale scale = Rapu.BoostScale.Log) -> void
+Rapu.Boost.Equals(Rapu.Boost? other) -> bool
+Rapu.Boost.Field.get -> string!
+Rapu.Boost.Scale.get -> Rapu.BoostScale
+Rapu.Boost.Weight.get -> double
+Rapu.BoostScale
+Rapu.BoostScale.Linear = 1 -> Rapu.BoostScale
+Rapu.BoostScale.Log = 0 -> Rapu.BoostScale
+Rapu.RapuCatalog
+Rapu.RapuCatalog.Begin(string! name, Rapu.Ingest.Options? options = null, bool keepColumns = true) -> Rapu.Ingest!
+Rapu.RapuCatalog.Commit() -> void
+Rapu.RapuCatalog.Create(string! name, Rapu.SearchConfig? config = null) -> Rapu.RapuCatalog.Index!
+Rapu.RapuCatalog.Dispose() -> void
+Rapu.RapuCatalog.Drop(string! name) -> bool
+Rapu.RapuCatalog.Find(string? name) -> Rapu.RapuCatalog.Index?
+Rapu.RapuCatalog.Index
+Rapu.RapuCatalog.Index.Directory.get -> string!
+Rapu.RapuCatalog.Index.Engine.get -> Rapu.RapuEngine!
+Rapu.RapuCatalog.Index.Engine.init -> void
+Rapu.RapuCatalog.Index.Generation.get -> int
+Rapu.RapuCatalog.Index.Generation.init -> void
+Rapu.RapuCatalog.Index.Index() -> void
+Rapu.RapuCatalog.Index.Name.get -> string!
+Rapu.RapuCatalog.Index.Name.init -> void
+Rapu.RapuCatalog.Index.Storage.get -> Rapu.IIndexStorage!
+Rapu.RapuCatalog.Index.Storage.init -> void
+Rapu.RapuCatalog.Ingesting(string? name) -> Rapu.Ingest?
+Rapu.RapuCatalog.Names.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Rapu.RapuCatalog.Options
+Rapu.RapuCatalog.Options.Engine -> System.Func<string!, Rapu.RapuEngine.Options!>?
+Rapu.RapuCatalog.Options.Log -> System.Action<string!>!
+Rapu.RapuCatalog.Options.Options() -> void
+Rapu.RapuCatalog.Options.ReadOnly -> bool
+Rapu.RapuCatalog.Options.RetireAfter -> System.TimeSpan
+Rapu.RapuCatalog.ReadOnly.get -> bool
+Rapu.RapuCatalog.Root.get -> string!
+Rapu.RapuCatalog.Storage.get -> Rapu.ICatalogStorage!
+Rapu.RapuCatalog.this[string! name].get -> Rapu.RapuCatalog.Index!
+Rapu.DocEntry
+Rapu.DocInput
+Rapu.DocInput.AddChunk(string! text, System.Text.Json.Nodes.JsonNode? loc = null) -> Rapu.DocInput!
+Rapu.DocInput.Aliases.get -> System.Collections.Generic.List<string!>!
+Rapu.DocInput.Aliases.set -> void
+Rapu.DocInput.Chunks.get -> System.Collections.Generic.List<(string! Text, string? LocJson)>!
+Rapu.DocInput.Chunks.set -> void
+Rapu.DocInput.DocInput() -> void
+Rapu.DocInput.Facets.get -> System.Text.Json.Nodes.JsonObject!
+Rapu.DocInput.Facets.set -> void
+Rapu.DocInput.FacetsJson.get -> string?
+Rapu.DocInput.FacetsJson.set -> void
+Rapu.DocInput.Id.get -> string!
+Rapu.DocInput.Id.set -> void
+Rapu.DocInput.Meta.get -> System.Text.Json.Nodes.JsonObject!
+Rapu.DocInput.Meta.set -> void
+Rapu.DocInput.MetaJson.get -> string?
+Rapu.DocInput.MetaJson.set -> void
+Rapu.DocInput.Title.get -> string?
+Rapu.DocInput.Title.set -> void
+Rapu.RapuEngine
+Rapu.RapuEngine.Add(System.Collections.Generic.IReadOnlyList<Rapu.DocInput!>! docs) -> void
+Rapu.RapuEngine.AddLayer(Rapu.IRankLayer! layer) -> void
+Rapu.RapuEngine.CheckConfig(bool force = false) -> void
+Rapu.RapuEngine.ClearLayers() -> void
+Rapu.RapuEngine.Commit() -> void
+Rapu.RapuEngine.ConfigError.get -> string?
+Rapu.RapuEngine.ConfigFromCode.get -> bool
+Rapu.RapuEngine.ConfigPath.get -> string!
+Rapu.RapuEngine.Current.get -> Rapu.SearchIndex!
+Rapu.RapuEngine.Delete(string! id) -> bool
+Rapu.RapuEngine.Dispose() -> void
+Rapu.RapuEngine.DropColumn(string! name) -> bool
+Rapu.RapuEngine.ManifestVersion.get -> int
+Rapu.RapuEngine.Merging.get -> bool
+Rapu.RapuEngine.Optimize() -> void
+Rapu.RapuEngine.Options
+Rapu.RapuEngine.Options.CompressionLevel -> int?
+Rapu.RapuEngine.Options.Config -> Rapu.SearchConfig?
+Rapu.RapuEngine.Options.FreezeChunks -> int
+Rapu.RapuEngine.Options.Log -> System.Action<string!>!
+Rapu.RapuEngine.Options.MaxConcurrentSearches -> int?
+Rapu.RapuEngine.Options.MaxSegmentChunks -> int
+Rapu.RapuEngine.Options.MemoryLimitMB -> int?
+Rapu.RapuEngine.Options.MergeFactor -> int
+Rapu.RapuEngine.Options.Options() -> void
+Rapu.RapuEngine.Options.ReadOnly -> bool
+Rapu.RapuEngine.Options.SyncWal -> bool
+Rapu.RapuEngine.Options.ThreadsPerSearch -> int?
+Rapu.RapuEngine.Options.VerifyOnOpen -> bool
+Rapu.RapuEngine.Read<T>(System.Func<Rapu.SearchIndex!, T>! read) -> T
+Rapu.RapuEngine.ReadAsync<T>(System.Func<Rapu.SearchIndex!, T>! read, System.Threading.CancellationToken cancel = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<T>!
+Rapu.RapuEngine.SetColumn(string! name, System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string!, double>>! values, bool merge = false) -> void
+Rapu.RapuEngine.SetConfig(Rapu.SearchConfig! config) -> void
+Rapu.RapuEngine.Storage.get -> Rapu.IIndexStorage!
+Rapu.RapuEngine.Verify() -> Rapu.RapuEngine.VerifyResult!
+Rapu.RapuEngine.VerifyResult
+Rapu.RapuEngine.VerifyResult.<Clone>$() -> Rapu.RapuEngine.VerifyResult!
+Rapu.RapuEngine.VerifyResult.Deconstruct(out int Segments, out int WithoutChecksums, out System.Collections.Generic.IReadOnlyList<string!>! Problems) -> void
+Rapu.RapuEngine.VerifyResult.Equals(Rapu.RapuEngine.VerifyResult? other) -> bool
+Rapu.RapuEngine.VerifyResult.Problems.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Rapu.RapuEngine.VerifyResult.Problems.init -> void
+Rapu.RapuEngine.VerifyResult.Segments.get -> int
+Rapu.RapuEngine.VerifyResult.Segments.init -> void
+Rapu.RapuEngine.VerifyResult.VerifyResult(int Segments, int WithoutChecksums, System.Collections.Generic.IReadOnlyList<string!>! Problems) -> void
+Rapu.RapuEngine.VerifyResult.WithoutChecksums.get -> int
+Rapu.RapuEngine.VerifyResult.WithoutChecksums.init -> void
+Rapu.RapuEngine.WalGen.get -> int
+Rapu.FacetCount
+Rapu.FacetCount.Buckets -> System.Collections.Generic.List<(double From, int Count)>!
+Rapu.FacetCount.Docs -> int
+Rapu.FacetCount.FacetCount() -> void
+Rapu.FacetCount.Field -> string!
+Rapu.FacetCount.High -> double
+Rapu.FacetCount.Interval -> double
+Rapu.FacetCount.Low -> double
+Rapu.FacetCount.Max -> double
+Rapu.FacetCount.Min -> double
+Rapu.FacetCount.More -> int
+Rapu.FacetCount.NumDocs -> int
+Rapu.FacetCount.Values -> System.Collections.Generic.List<(string! Value, int Count)>!
+Rapu.FacetFilter
+Rapu.FacetFilter.FacetFilter() -> void
+Rapu.FacetFilter.Field -> string!
+Rapu.FacetFilter.HasRange -> bool
+Rapu.FacetFilter.Max -> double
+Rapu.FacetFilter.Min -> double
+Rapu.FacetFilter.Values -> System.Collections.Generic.List<string!>!
+Rapu.FacetQuery
+Rapu.FacetQuery.Active.get -> bool
+Rapu.FacetQuery.Counting.get -> bool
+Rapu.FacetQuery.FacetQuery() -> void
+Rapu.FacetQuery.Fields -> bool
+Rapu.FacetQuery.Filter(string! field) -> Rapu.FacetFilter!
+Rapu.FacetQuery.Filters -> System.Collections.Generic.List<Rapu.FacetFilter!>!
+Rapu.FacetQuery.Key() -> string!
+Rapu.FacetQuery.Requests -> System.Collections.Generic.List<Rapu.FacetRequest!>!
+Rapu.FacetQuery.Then -> System.Collections.Generic.List<(string! Field, string! Value, System.Collections.Generic.List<Rapu.FacetRequest!>! Requests)>!
+Rapu.FacetRequest
+Rapu.FacetRequest.FacetRequest() -> void
+Rapu.FacetRequest.Field -> string!
+Rapu.FacetRequest.Interval -> double
+Rapu.FacetRequest.Size -> int
+Rapu.FacetResult
+Rapu.FacetResult.Counts -> System.Collections.Generic.List<Rapu.FacetCount!>!
+Rapu.FacetResult.FacetResult() -> void
+Rapu.FacetResult.Fields -> System.Collections.Generic.List<(string! Field, int Docs)>!
+Rapu.FolderCatalogStorage
+Rapu.FolderCatalogStorage.Copies(string! name) -> System.Collections.Generic.IEnumerable<int>!
+Rapu.FolderCatalogStorage.Copy(string! name, int copy) -> Rapu.IIndexStorage!
+Rapu.FolderCatalogStorage.Current(string! name) -> int
+Rapu.FolderCatalogStorage.FolderCatalogStorage(string! root) -> void
+Rapu.FolderCatalogStorage.FolderCatalogStorage(string! root, bool memoryMap) -> void
+Rapu.FolderCatalogStorage.Location.get -> string!
+Rapu.FolderCatalogStorage.LockForWriting() -> System.IDisposable!
+Rapu.FolderCatalogStorage.MemoryMap.get -> bool
+Rapu.FolderCatalogStorage.Names() -> System.Collections.Generic.IEnumerable<string!>!
+Rapu.FolderCatalogStorage.Remove(string! name) -> void
+Rapu.FolderCatalogStorage.Remove(string! name, int copy) -> void
+Rapu.FolderCatalogStorage.Root.get -> string!
+Rapu.FolderCatalogStorage.SetCurrent(string! name, int copy) -> void
+Rapu.FolderStorage
+Rapu.FolderStorage.Create(string! name) -> Rapu.IStorageOutput!
+Rapu.FolderStorage.Delete(string! name) -> void
+Rapu.FolderStorage.Exists(string! name) -> bool
+Rapu.FolderStorage.FolderStorage(string! path) -> void
+Rapu.FolderStorage.FolderStorage(string! path, bool memoryMap) -> void
+Rapu.FolderStorage.List() -> System.Collections.Generic.IEnumerable<string!>!
+Rapu.FolderStorage.Location.get -> string!
+Rapu.FolderStorage.LockForWriting() -> System.IDisposable!
+Rapu.FolderStorage.MemoryMap.get -> bool
+Rapu.FolderStorage.OpenLog(string! name) -> Rapu.IStorageLog!
+Rapu.FolderStorage.OpenRead(string! name) -> Rapu.IStorageFile!
+Rapu.FolderStorage.Path.get -> string!
+Rapu.FolderStorage.Version(string! name) -> long
+Rapu.Hit
+Rapu.Hit.Bonus -> double
+Rapu.Hit.Boost -> float
+Rapu.Hit.Chunk -> int
+Rapu.Hit.Exact -> int
+Rapu.Hit.FacetsJson.get -> string?
+Rapu.Hit.FacetsJsonOf(System.Collections.Generic.IReadOnlySet<string!>? only) -> string?
+Rapu.Hit.GetFacets(System.Collections.Generic.IReadOnlySet<string!>? only = null) -> System.Text.Json.Nodes.JsonObject!
+Rapu.Hit.GetMeta() -> System.Text.Json.Nodes.JsonNode?
+Rapu.Hit.Hit() -> void
+Rapu.Hit.Id -> string!
+Rapu.Hit.Matched -> int
+Rapu.Hit.MetaJson -> string?
+Rapu.Hit.PhraseOk -> bool
+Rapu.Hit.Pinned -> bool
+Rapu.Hit.Rank.get -> double
+Rapu.Hit.Score -> float
+Rapu.Hit.Title -> string!
+Rapu.Hit.Typos -> int
+Rapu.ICatalogStorage
+Rapu.ICatalogStorage.Copies(string! name) -> System.Collections.Generic.IEnumerable<int>!
+Rapu.ICatalogStorage.Copy(string! name, int copy) -> Rapu.IIndexStorage!
+Rapu.ICatalogStorage.Current(string! name) -> int
+Rapu.ICatalogStorage.Location.get -> string!
+Rapu.ICatalogStorage.LockForWriting() -> System.IDisposable!
+Rapu.ICatalogStorage.Names() -> System.Collections.Generic.IEnumerable<string!>!
+Rapu.ICatalogStorage.Remove(string! name) -> void
+Rapu.ICatalogStorage.Remove(string! name, int copy) -> void
+Rapu.ICatalogStorage.SetCurrent(string! name, int copy) -> void
+Rapu.IIndexStorage
+Rapu.IIndexStorage.Create(string! name) -> Rapu.IStorageOutput!
+Rapu.IIndexStorage.Delete(string! name) -> void
+Rapu.IIndexStorage.Exists(string! name) -> bool
+Rapu.IIndexStorage.List() -> System.Collections.Generic.IEnumerable<string!>!
+Rapu.IIndexStorage.Location.get -> string!
+Rapu.IIndexStorage.LockForWriting() -> System.IDisposable!
+Rapu.IIndexStorage.OpenLog(string! name) -> Rapu.IStorageLog!
+Rapu.IIndexStorage.OpenRead(string! name) -> Rapu.IStorageFile!
+Rapu.IIndexStorage.Version(string! name) -> long
+Rapu.IRankLayer
+Rapu.IRankLayer.Apply(Rapu.RankContext! context) -> bool
+Rapu.IRankLayer.Name.get -> string!
+Rapu.IRankLayer.Window(Rapu.RankRequest! request) -> int
+Rapu.IStorageFile
+Rapu.IStorageFile.Length.get -> long
+Rapu.IStorageFile.Map() -> nint
+Rapu.IStorageFile.Read(System.Span<byte> buffer, long offset) -> int
+Rapu.IStorageLog
+Rapu.IStorageLog.Append(System.ReadOnlySpan<byte> data) -> void
+Rapu.IStorageLog.Flush(bool durable) -> void
+Rapu.IStorageOutput
+Rapu.IStorageOutput.Commit() -> void
+Rapu.IStorageOutput.Write(System.ReadOnlySpan<byte> data) -> void
+Rapu.IndexField
+Rapu.IndexField.Deconstruct(out string! Name, out int Docs, out int NumberDocs, out int Values) -> void
+Rapu.IndexField.Docs.get -> int
+Rapu.IndexField.Docs.init -> void
+Rapu.IndexField.Equals(Rapu.IndexField other) -> bool
+Rapu.IndexField.IndexField() -> void
+Rapu.IndexField.IndexField(string! Name, int Docs, int NumberDocs, int Values) -> void
+Rapu.IndexField.Name.get -> string!
+Rapu.IndexField.Name.init -> void
+Rapu.IndexField.NumberDocs.get -> int
+Rapu.IndexField.NumberDocs.init -> void
+Rapu.IndexField.Values.get -> int
+Rapu.IndexField.Values.init -> void
+Rapu.IndexSegment
+Rapu.IndexSegment.Chunks.get -> int
+Rapu.IndexSegment.Chunks.init -> void
+Rapu.IndexSegment.Deconstruct(out string! Name, out int Docs, out int Chunks) -> void
+Rapu.IndexSegment.Docs.get -> int
+Rapu.IndexSegment.Docs.init -> void
+Rapu.IndexSegment.Equals(Rapu.IndexSegment other) -> bool
+Rapu.IndexSegment.IndexSegment() -> void
+Rapu.IndexSegment.IndexSegment(string! Name, int Docs, int Chunks) -> void
+Rapu.IndexSegment.Name.get -> string!
+Rapu.IndexSegment.Name.init -> void
+Rapu.Ingest
+Rapu.Ingest.Add(Rapu.DocInput! doc) -> void
+Rapu.Ingest.Add(System.Collections.Generic.IEnumerable<Rapu.DocInput!>! docs) -> void
+Rapu.Ingest.AddJson(string! json) -> int
+Rapu.Ingest.Chunks.get -> long
+Rapu.Ingest.Complete() -> void
+Rapu.Ingest.Directory.get -> string!
+Rapu.Ingest.Dispose() -> void
+Rapu.Ingest.Docs.get -> long
+Rapu.Ingest.IsCompleted.get -> bool
+Rapu.Ingest.Options
+Rapu.Ingest.Options.CompressionLevel -> int?
+Rapu.Ingest.Options.Config -> Rapu.SearchConfig?
+Rapu.Ingest.Options.Log -> System.Action<string!>!
+Rapu.Ingest.Options.MemoryLimitMB -> int?
+Rapu.Ingest.Options.Options() -> void
+Rapu.Ingest.Options.Reorder -> bool
+Rapu.Ingest.Options.SegmentChunks -> int
+Rapu.Ingest.Segments.get -> System.Collections.Generic.IReadOnlyList<(string! Name, int Docs, int Chunks)>!
+Rapu.Ingest.SetColumn(string! name, System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string!, double>>! values) -> void
+Rapu.Ingest.Storage.get -> Rapu.IIndexStorage!
+Rapu.MemoryCatalogStorage
+Rapu.MemoryCatalogStorage.Copies(string! name) -> System.Collections.Generic.IEnumerable<int>!
+Rapu.MemoryCatalogStorage.Copy(string! name, int copy) -> Rapu.IIndexStorage!
+Rapu.MemoryCatalogStorage.Current(string! name) -> int
+Rapu.MemoryCatalogStorage.Location.get -> string!
+Rapu.MemoryCatalogStorage.LockForWriting() -> System.IDisposable!
+Rapu.MemoryCatalogStorage.MemoryCatalogStorage(string? name = null) -> void
+Rapu.MemoryCatalogStorage.Names() -> System.Collections.Generic.IEnumerable<string!>!
+Rapu.MemoryCatalogStorage.Remove(string! name) -> void
+Rapu.MemoryCatalogStorage.Remove(string! name, int copy) -> void
+Rapu.MemoryCatalogStorage.SetCurrent(string! name, int copy) -> void
+Rapu.MemoryStorage
+Rapu.MemoryStorage.Bytes.get -> long
+Rapu.MemoryStorage.Create(string! name) -> Rapu.IStorageOutput!
+Rapu.MemoryStorage.Delete(string! name) -> void
+Rapu.MemoryStorage.Exists(string! name) -> bool
+Rapu.MemoryStorage.List() -> System.Collections.Generic.IEnumerable<string!>!
+Rapu.MemoryStorage.Location.get -> string!
+Rapu.MemoryStorage.LockForWriting() -> System.IDisposable!
+Rapu.MemoryStorage.MemoryStorage(string? name = null) -> void
+Rapu.MemoryStorage.OpenLog(string! name) -> Rapu.IStorageLog!
+Rapu.MemoryStorage.OpenRead(string! name) -> Rapu.IStorageFile!
+Rapu.MemoryStorage.Version(string! name) -> long
+Rapu.Pin
+Rapu.Pin.<Clone>$() -> Rapu.Pin!
+Rapu.Pin.Deconstruct(out string! Id, out int Position) -> void
+Rapu.Pin.Equals(Rapu.Pin? other) -> bool
+Rapu.Pin.Id.get -> string!
+Rapu.Pin.Id.init -> void
+Rapu.Pin.Pin(string! Id, int Position) -> void
+Rapu.Pin.Position.get -> int
+Rapu.Pin.Position.init -> void
+Rapu.PinRule
+Rapu.PinRule.<Clone>$() -> Rapu.PinRule!
+Rapu.PinRule.Equals(Rapu.PinRule? other) -> bool
+Rapu.PinRule.Id.get -> string!
+Rapu.PinRule.PinRule(string! query, string! id, int position) -> void
+Rapu.PinRule.Position.get -> int
+Rapu.PinRule.Query.get -> string!
+Rapu.Preference
+Rapu.Preference.<Clone>$() -> Rapu.Preference!
+Rapu.Preference.Deconstruct(out string! Field, out string? Value, out double Weight) -> void
+Rapu.Preference.Equals(Rapu.Preference? other) -> bool
+Rapu.Preference.Field.get -> string!
+Rapu.Preference.Field.init -> void
+Rapu.Preference.Preference(string! Field, string? Value, double Weight) -> void
+Rapu.Preference.Value.get -> string?
+Rapu.Preference.Value.init -> void
+Rapu.Preference.Weight.get -> double
+Rapu.Preference.Weight.init -> void
+Rapu.SearchProfile
+Rapu.SearchProfile.Mark(string! step, string? note = null) -> void
+Rapu.SearchProfile.SearchProfile() -> void
+Rapu.SearchProfile.TotalMs.get -> double
+Rapu.RankContext
+Rapu.RankContext.Add(Rapu.Hit! hit, double bonus) -> void
+Rapu.RankContext.Has(Rapu.Hit! hit, string! field, string! value) -> bool
+Rapu.RankContext.Hits.get -> System.Collections.Generic.IReadOnlyList<Rapu.Hit!>!
+Rapu.RankContext.Number(Rapu.Hit! hit, string! field) -> double
+Rapu.RankContext.RankContext() -> void
+Rapu.RankContext.Request.get -> Rapu.RankRequest!
+Rapu.RankRequest
+Rapu.RankRequest.Limit.get -> int
+Rapu.RankRequest.Preferences.get -> System.Collections.Generic.IReadOnlyList<Rapu.Preference!>!
+Rapu.RankRequest.Query.get -> string!
+Rapu.RankRequest.RankRequest() -> void
+Rapu.SearchConfig
+Rapu.SearchConfig.BodyWeight.get -> double
+Rapu.SearchConfig.BodyWeight.init -> void
+Rapu.SearchConfig.Boosts.get -> System.Collections.Generic.IReadOnlyList<Rapu.Boost!>!
+Rapu.SearchConfig.Boosts.init -> void
+Rapu.SearchConfig.CategoryFields.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Rapu.SearchConfig.CategoryFields.init -> void
+Rapu.SearchConfig.CategorySeparator.get -> string!
+Rapu.SearchConfig.CategorySeparator.init -> void
+Rapu.SearchConfig.CategoryWeight.get -> double
+Rapu.SearchConfig.CategoryWeight.init -> void
+Rapu.SearchConfig.PhraseDistance.get -> int
+Rapu.SearchConfig.PhraseDistance.init -> void
+Rapu.SearchConfig.PhraseWeight.get -> double
+Rapu.SearchConfig.PhraseWeight.init -> void
+Rapu.SearchConfig.PhraseWindow.get -> int
+Rapu.SearchConfig.PhraseWindow.init -> void
+Rapu.SearchConfig.Pins.get -> System.Collections.Generic.IReadOnlyList<Rapu.PinRule!>!
+Rapu.SearchConfig.Pins.init -> void
+Rapu.SearchConfig.SearchConfig() -> void
+Rapu.SearchConfig.Source.get -> string?
+Rapu.SearchConfig.Source.init -> void
+Rapu.SearchConfig.SynonymWeight.get -> double
+Rapu.SearchConfig.SynonymWeight.init -> void
+Rapu.SearchConfig.Synonyms.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Rapu.SearchConfig.Synonyms.init -> void
+Rapu.SearchConfig.TitleMatchWeight.get -> double
+Rapu.SearchConfig.TitleMatchWeight.init -> void
+Rapu.SearchConfig.TitleWeight.get -> double
+Rapu.SearchConfig.TitleWeight.init -> void
+Rapu.SearchConfig.ToJson(bool indented = true) -> string!
+Rapu.SearchConfig.Warnings.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Rapu.SearchIndex
+Rapu.SearchIndex.ColumnStats() -> System.Collections.Generic.IReadOnlyDictionary<string!, int>!
+Rapu.SearchIndex.Config.get -> Rapu.SearchConfig!
+Rapu.SearchIndex.Contains(string! id) -> bool
+Rapu.SearchIndex.FieldStats() -> System.Collections.Generic.IReadOnlyList<Rapu.IndexField>!
+Rapu.SearchIndex.Gen.get -> long
+Rapu.SearchIndex.Get(string! id) -> (Rapu.DocEntry! Doc, string? FacetsJson, System.Collections.Generic.List<Rapu.StoredChunk>! Chunks)?
+Rapu.SearchIndex.IsNumberField(string! field) -> bool
+Rapu.SearchIndex.Layers.get -> System.Collections.Generic.IReadOnlyList<Rapu.IRankLayer!>!
+Rapu.SearchIndex.LiveDocs.get -> int
+Rapu.SearchIndex.Search(string! query, Rapu.SearchOptions? o = null) -> Rapu.SearchResult!
+Rapu.SearchIndex.SegmentStats() -> System.Collections.Generic.IReadOnlyList<Rapu.IndexSegment>!
+Rapu.SearchIndex.Stats() -> (int Docs, int Chunks, int Deleted)
+Rapu.SearchIndex.WarmFacets() -> int
+Rapu.SearchOptions
+Rapu.SearchOptions.Cache -> bool
+Rapu.SearchOptions.Cancel -> System.Threading.CancellationToken
+Rapu.SearchOptions.Exhaustive -> bool
+Rapu.SearchOptions.Expansions -> int?
+Rapu.SearchOptions.Facets -> Rapu.FacetQuery?
+Rapu.SearchOptions.Fuzzy -> bool
+Rapu.SearchOptions.Limit -> int
+Rapu.SearchOptions.Pins -> System.Collections.Generic.List<Rapu.Pin!>?
+Rapu.SearchOptions.Prefer -> System.Collections.Generic.List<Rapu.Preference!>?
+Rapu.SearchOptions.PreferWindow -> int
+Rapu.SearchOptions.Prefix -> bool
+Rapu.SearchOptions.Profile -> Rapu.SearchProfile?
+Rapu.SearchOptions.SearchOptions() -> void
+Rapu.SearchOptions.Sort -> Rapu.SortSpec?
+Rapu.SearchResult
+Rapu.SearchResult.Cached -> bool
+Rapu.SearchResult.Corrections -> System.Collections.Generic.Dictionary<string!, string!>!
+Rapu.SearchResult.Facets -> Rapu.FacetResult?
+Rapu.SearchResult.FuzzyMs -> double
+Rapu.SearchResult.Groups -> System.Collections.Generic.List<string![]!>!
+Rapu.SearchResult.Hits -> System.Collections.Generic.List<Rapu.Hit!>!
+Rapu.SearchResult.Path -> string!
+Rapu.SearchResult.Prefix -> string?
+Rapu.SearchResult.SearchResult() -> void
+Rapu.SearchResult.TookMs -> double
+Rapu.SearchResult.Total -> int
+Rapu.Snippet
+Rapu.Snippet.<Clone>$() -> Rapu.Snippet!
+Rapu.Snippet.Deconstruct(out System.Collections.Generic.List<(string! Text, bool Match)>! Parts, out string? LocJson) -> void
+Rapu.Snippet.Equals(Rapu.Snippet? other) -> bool
+Rapu.Snippet.LocJson.get -> string?
+Rapu.Snippet.LocJson.init -> void
+Rapu.Snippet.Parts.get -> System.Collections.Generic.List<(string! Text, bool Match)>!
+Rapu.Snippet.Parts.init -> void
+Rapu.Snippet.Snippet(System.Collections.Generic.List<(string! Text, bool Match)>! Parts, string? LocJson) -> void
+Rapu.SortSpec
+Rapu.SortSpec.<Clone>$() -> Rapu.SortSpec!
+Rapu.SortSpec.Deconstruct(out string! Field, out bool Desc) -> void
+Rapu.SortSpec.Desc.get -> bool
+Rapu.SortSpec.Desc.init -> void
+Rapu.SortSpec.Equals(Rapu.SortSpec? other) -> bool
+Rapu.SortSpec.Field.get -> string!
+Rapu.SortSpec.Field.init -> void
+Rapu.SortSpec.SortSpec(string! Field, bool Desc) -> void
+Rapu.StoredChunk
+Rapu.StoredChunk.Deconstruct(out string! Text, out string? LocJson) -> void
+Rapu.StoredChunk.Equals(Rapu.StoredChunk other) -> bool
+Rapu.StoredChunk.LocJson.get -> string?
+Rapu.StoredChunk.LocJson.init -> void
+Rapu.StoredChunk.StoredChunk() -> void
+Rapu.StoredChunk.StoredChunk(string! Text, string? LocJson) -> void
+Rapu.StoredChunk.Text.get -> string!
+Rapu.StoredChunk.Text.init -> void
+const Rapu.DocInput.NameField = "_name" -> string!
+const Rapu.RapuEngine.DefaultSegmentChunks = 1000000 -> int
+const Rapu.FacetQuery.MaxFilterFields = 8 -> int
+const Rapu.PinRule.MaxPosition = 10000 -> int
+const Rapu.Preference.IdField = "_id" -> string!
+const Rapu.SearchConfig.FileName = "search.json" -> string!
+const Rapu.SearchOptions.MaxLayerWindow = 500 -> int
+override Rapu.Boost.Equals(object? obj) -> bool
+override Rapu.Boost.GetHashCode() -> int
+override Rapu.Boost.ToString() -> string!
+override Rapu.RapuEngine.VerifyResult.Equals(object? obj) -> bool
+override Rapu.RapuEngine.VerifyResult.GetHashCode() -> int
+override Rapu.RapuEngine.VerifyResult.ToString() -> string!
+override Rapu.FolderCatalogStorage.ToString() -> string!
+override Rapu.FolderStorage.ToString() -> string!
+override Rapu.IndexField.GetHashCode() -> int
+override Rapu.IndexSegment.GetHashCode() -> int
+override Rapu.MemoryStorage.ToString() -> string!
+override Rapu.Pin.Equals(object? obj) -> bool
+override Rapu.Pin.GetHashCode() -> int
+override Rapu.Pin.ToString() -> string!
+override Rapu.PinRule.Equals(object? obj) -> bool
+override Rapu.PinRule.GetHashCode() -> int
+override Rapu.PinRule.ToString() -> string!
+override Rapu.Preference.Equals(object? obj) -> bool
+override Rapu.Preference.GetHashCode() -> int
+override Rapu.Preference.ToString() -> string!
+override Rapu.Snippet.Equals(object? obj) -> bool
+override Rapu.Snippet.GetHashCode() -> int
+override Rapu.Snippet.ToString() -> string!
+override Rapu.SortSpec.Equals(object? obj) -> bool
+override Rapu.SortSpec.GetHashCode() -> int
+override Rapu.SortSpec.ToString() -> string!
+override Rapu.StoredChunk.GetHashCode() -> int
+readonly Rapu.DocEntry.Id -> string!
+readonly Rapu.DocEntry.MetaJson -> string?
+readonly Rapu.DocEntry.Title -> string!
+readonly Rapu.SearchProfile.Steps -> System.Collections.Generic.List<(string! Step, double Ms, string? Note, double At)>!
+static Rapu.Boost.operator !=(Rapu.Boost? left, Rapu.Boost? right) -> bool
+static Rapu.Boost.operator ==(Rapu.Boost? left, Rapu.Boost? right) -> bool
+static Rapu.RapuCatalog.Open(Rapu.ICatalogStorage! storage, Rapu.RapuCatalog.Options? opt = null) -> Rapu.RapuCatalog!
+static Rapu.RapuCatalog.Open(string! root, Rapu.RapuCatalog.Options? opt = null) -> Rapu.RapuCatalog!
+static Rapu.RapuCatalog.ValidName(string? name) -> bool
+static Rapu.DocInput.Parse(System.Text.Json.JsonElement e) -> Rapu.DocInput!
+static Rapu.RapuEngine.IsValidColumnName(string! name) -> bool
+static Rapu.RapuEngine.Open(Rapu.IIndexStorage! storage, Rapu.RapuEngine.Options? opt = null) -> Rapu.RapuEngine!
+static Rapu.RapuEngine.Open(string! dir, Rapu.RapuEngine.Options? opt = null) -> Rapu.RapuEngine!
+static Rapu.RapuEngine.VerifyResult.operator !=(Rapu.RapuEngine.VerifyResult? left, Rapu.RapuEngine.VerifyResult? right) -> bool
+static Rapu.RapuEngine.VerifyResult.operator ==(Rapu.RapuEngine.VerifyResult? left, Rapu.RapuEngine.VerifyResult? right) -> bool
+static Rapu.FacetQuery.Parse(System.Func<string!, System.Collections.Generic.IEnumerable<string!>!>! get) -> Rapu.FacetQuery?
+static Rapu.IndexField.operator !=(Rapu.IndexField left, Rapu.IndexField right) -> bool
+static Rapu.IndexField.operator ==(Rapu.IndexField left, Rapu.IndexField right) -> bool
+static Rapu.IndexSegment.operator !=(Rapu.IndexSegment left, Rapu.IndexSegment right) -> bool
+static Rapu.IndexSegment.operator ==(Rapu.IndexSegment left, Rapu.IndexSegment right) -> bool
+static Rapu.Ingest.Create(Rapu.IIndexStorage! storage, Rapu.Ingest.Options? opt = null) -> Rapu.Ingest!
+static Rapu.Ingest.Create(string! dir, Rapu.Ingest.Options? opt = null) -> Rapu.Ingest!
+static Rapu.Ingest.ParseDocs(string! json) -> System.Collections.Generic.List<Rapu.DocInput!>!
+static Rapu.Pin.Parse(string? s) -> Rapu.Pin?
+static Rapu.Pin.operator !=(Rapu.Pin? left, Rapu.Pin? right) -> bool
+static Rapu.Pin.operator ==(Rapu.Pin? left, Rapu.Pin? right) -> bool
+static Rapu.PinRule.operator !=(Rapu.PinRule? left, Rapu.PinRule? right) -> bool
+static Rapu.PinRule.operator ==(Rapu.PinRule? left, Rapu.PinRule? right) -> bool
+static Rapu.Preference.Parse(string? s) -> Rapu.Preference?
+static Rapu.Preference.operator !=(Rapu.Preference? left, Rapu.Preference? right) -> bool
+static Rapu.Preference.operator ==(Rapu.Preference? left, Rapu.Preference? right) -> bool
+static Rapu.SearchConfig.Load(Rapu.IIndexStorage! storage) -> Rapu.SearchConfig!
+static Rapu.SearchConfig.Parse(string! json) -> Rapu.SearchConfig!
+static Rapu.SearchIndex.MakeSnippet(Rapu.Hit! hit, Rapu.SearchResult! result, int maxWords = 36) -> Rapu.Snippet!
+static Rapu.SearchIndex.MakeSnippets(System.Collections.Generic.IReadOnlyList<Rapu.Hit!>! hits, Rapu.SearchResult! result, int maxWords = 36) -> Rapu.Snippet![]!
+static Rapu.Snippet.operator !=(Rapu.Snippet? left, Rapu.Snippet? right) -> bool
+static Rapu.Snippet.operator ==(Rapu.Snippet? left, Rapu.Snippet? right) -> bool
+static Rapu.SortSpec.Parse(string? s) -> Rapu.SortSpec?
+static Rapu.SortSpec.operator !=(Rapu.SortSpec? left, Rapu.SortSpec? right) -> bool
+static Rapu.SortSpec.operator ==(Rapu.SortSpec? left, Rapu.SortSpec? right) -> bool
+static Rapu.StoredChunk.operator !=(Rapu.StoredChunk left, Rapu.StoredChunk right) -> bool
+static Rapu.StoredChunk.operator ==(Rapu.StoredChunk left, Rapu.StoredChunk right) -> bool
+~override Rapu.IndexField.Equals(object obj) -> bool
+~override Rapu.IndexField.ToString() -> string
+~override Rapu.IndexSegment.Equals(object obj) -> bool
+~override Rapu.IndexSegment.ToString() -> string
+~override Rapu.StoredChunk.Equals(object obj) -> bool
+~override Rapu.StoredChunk.ToString() -> string

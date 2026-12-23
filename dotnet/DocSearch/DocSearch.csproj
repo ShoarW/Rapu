@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- The command-line tool: build, serve, benchmarks. The engine is the library next door (dotnet/Rapu);
+       `serve` runs the HTTP sample (samples/Rapu.Http). -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>DocSearch</RootNamespace>
+    <!-- Native AOT: `dotnet publish -c Release` produces a single native executable. -->
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <TieredPGO>true</TieredPGO>
+    <!-- Server GC (the web SDK's default) without dynamic adaptation (DATAS, on by default since .NET 9): DATAS
+         starts with small heaps and collects often to save memory. Simple Wikipedia, 3,500 searches/s: about 485
+         collections and 820 ms paused per 24 s with it, 55 and 120 ms without; 3,560 searches/s instead of 3,400;
+         0.5 GB more memory. -->
+    <GarbageCollectionAdaptationMode>0</GarbageCollectionAdaptationMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Rapu\Rapu.csproj" />
+    <ProjectReference Include="..\..\samples\Rapu.Http\Rapu.Http.csproj" />
+    <InternalsVisibleTo Include="DocSearch.Tests" />
+    <Using Include="Rapu" />
+    <Using Include="Rapu.Http" />
+  </ItemGroup>
+
+</Project>

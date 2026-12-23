@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rapu</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="home">
+    <header class="top">
+      <a class="logo" href="/" aria-label="Rapu home">
+        <svg class="mark" viewBox="3.4 5.4 23.2 21.2" aria-hidden="true"><path d="M5.5 7.5 14 16l-8.5 8.5M16 7.5 24.5 16 16 24.5" /></svg>
+        <span class="wordmark"><b>rapu</b></span>
+      </a>
+      <form class="searchbar" id="search-form" role="search">
+        <svg class="glass" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" />
+        </svg>
+        <input id="q" type="search" placeholder="Search" autocomplete="off"
+          spellcheck="false" aria-label="Search" enterkeyhint="search" />
+        <kbd class="slash" aria-hidden="true" title="Press / to search">/</kbd>
+        <button type="button" id="clear" class="clear" aria-label="Clear search" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </form>
+      <p class="tagline" id="tagline">Searched in milliseconds.</p>
+      <div class="examples" id="examples">
+        <span>Try:</span>
+        <button type="button">eifel towre</button>
+        <button type="button">photosynthesis</button>
+        <button type="button">albert einstien</button>
+        <button type="button">history of rome</button>
+        <button type="button">volcano</button>
+        <button type="button" data-filter="type:Person" data-range="born:1800..1899">people born in the 1800s</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="col">
+        <div class="info" id="info" aria-live="polite"></div>
+        <div class="active" id="active"></div>
+        <div class="fix" id="fix"></div>
+        <ol class="results" id="results"></ol>
+        <nav class="pager" id="pager" aria-label="Result pages"></nav>
+      </div>
+      <aside class="facets" id="facets" aria-label="Filters"></aside>
+      <article class="reader" id="reader"></article>
+      <div class="profile"></div>
+    </main>
+
+    <footer>
+      <span id="stats"></span>
+      <span class="footer-links">
+        <button type="button" class="linklike" id="open-add"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14" /><path d="M5 12h14" /></svg>Add a page</button>
+        <span class="kbd-hint">Press <kbd>/</kbd> to search, <kbd>↑</kbd> <kbd>↓</kbd> to pick a result, <kbd>Enter</kbd> to read it</span>
+      </span>
+    </footer>
+
+    <dialog id="add-dialog" aria-labelledby="add-title">
+      <form id="add-form" method="dialog">
+        <h2 id="add-title">Add a page</h2>
+        <p class="hint">It's searchable as soon as you click Add. Blank lines split the text into passages.</p>
+        <label>Title <input name="title" placeholder="My note" required /></label>
+        <label>Link <span class="optional">(optional)</span> <input name="url" type="url" placeholder="https://…" /></label>
+        <label>Text <textarea name="text" rows="7" required></textarea></label>
+        <p class="add-status" id="add-status" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" class="secondary" id="add-cancel">Cancel</button>
+          <button type="submit" class="primary">Add</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

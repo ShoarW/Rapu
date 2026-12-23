@@ -1,0 +1,21 @@
+# Data: indexes, dumps and converted text. Only the benchmark query sets are kept.
+data/*
+!data/queries.txt
+!data/hard.txt
+
+# .NET build output, published binaries and packages
+bin/
+obj/
+dotnet/publish*/
+TestResults/
+*.nupkg
+*.snupkg
+
+# editor / OS
+.vscode/
+.vs/
+.idea/
+*.user
+*.swp
+Thumbs.db
+.DS_Store

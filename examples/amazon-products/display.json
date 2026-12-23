@@ -1,0 +1,138 @@
+{
+  "layout": "cards",
+  "noun": [
+    "product",
+    "products"
+  ],
+  "facets": [
+    "type",
+    "brand",
+    "color",
+    "price",
+    "rating"
+  ],
+  "hierarchy": {
+    "fields": [
+      "type",
+      "aisle",
+      "shelf",
+      "section",
+      "subsection"
+    ],
+    "separator": " › "
+  },
+  "labels": {
+    "type": "Department",
+    "aisle": "Aisle",
+    "shelf": "Shelf",
+    "section": "Section",
+    "subsection": "Subsection",
+    "reviews": "Reviews",
+    "color": "Color"
+  },
+  "formats": {
+    "price": "money",
+    "rating": "stars",
+    "color": "swatch"
+  },
+  "currency": "$",
+  "presets": {
+    "price": [
+      [
+        null,
+        9.99,
+        "Under $10"
+      ],
+      [
+        10,
+        24.99,
+        "$10 – $25"
+      ],
+      [
+        25,
+        49.99,
+        "$25 – $50"
+      ],
+      [
+        50,
+        99.99,
+        "$50 – $100"
+      ],
+      [
+        100,
+        199.99,
+        "$100 – $200"
+      ],
+      [
+        200,
+        null,
+        "$200 & above"
+      ]
+    ],
+    "rating": [
+      [
+        4,
+        null,
+        "★★★★ & up"
+      ],
+      [
+        3,
+        null,
+        "★★★ & up"
+      ],
+      [
+        2,
+        null,
+        "★★ & up"
+      ]
+    ]
+  },
+  "card": {
+    "image": "image",
+    "brand": "brand",
+    "price": "price",
+    "rating": "rating",
+    "reviews": "reviews"
+  },
+  "popularity": "Most reviewed",
+  "popularityTag": "{n} reviews",
+  "pageSize": 20,
+  "examples": [
+    "wireless earbuds",
+    "dog food",
+    "usb c cable",
+    "headphnes",
+    {
+      "label": "lego",
+      "q": "lego"
+    },
+    {
+      "label": "coffee under $15",
+      "q": "coffee",
+      "range": "price:..15"
+    },
+    {
+      "label": "4★ phone cases",
+      "q": "phone case",
+      "range": "rating:4.."
+    }
+  ],
+  "swatches": {
+    "Black": "#1d1d1f",
+    "White": "#ffffff",
+    "Gray": "#8e9196",
+    "Silver": "linear-gradient(135deg, #f4f5f7, #b8bcc4 55%, #e6e8ec)",
+    "Gold": "linear-gradient(135deg, #f7e08a, #c9a227 55%, #f1d66b)",
+    "Beige": "#e8d9bc",
+    "Brown": "#7b4f2c",
+    "Red": "#d62f2f",
+    "Pink": "#f28dbb",
+    "Orange": "#f2891f",
+    "Yellow": "#f7d23e",
+    "Green": "#3e9b4f",
+    "Blue": "#2f6fd6",
+    "Purple": "#7f4bc4",
+    "Clear": "transparent",
+    "Multi": "conic-gradient(#e94b4b, #f2c94c, #4cbf6b, #3d8fe0, #9b59d6, #e94b4b)"
+  }
+}

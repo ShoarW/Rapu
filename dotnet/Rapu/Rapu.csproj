@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The search engine as a library: no web framework. Hosts (an HTTP server, a desktop app, a job) reference this;
+       samples/Rapu.Http is one such host. Published to NuGet as "Rapu". -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>Rapu</RootNamespace>
+    <IsAotCompatible>true</IsAotCompatible>
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+
+  <!-- The NuGet package. `dotnet pack -c Release` writes Rapu.<version>.nupkg and a .snupkg with symbols. -->
+  <PropertyGroup>
+    <PackageId>Rapu</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Richard</Authors>
+    <Description>Rapid search for your own catalogue, inside your own .NET app. Index documents, products, pages or records, keep them in sync while people search, rebuild, boost and search with typos, facets and sorting. No database or service to run.</Description>
+    <PackageTags>search;full-text;search-engine;inverted-index;facets;autocomplete;typo-tolerance</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <!-- PublicAPI.Shipped.txt lists every public member. A build that adds, removes or changes one without updating the
+         list fails, so nothing becomes public by accident. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" PrivateAssets="all" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The command-line tools (benchmarks, codec timing) and the tests reach into the engine. Hosts don't. -->
+    <InternalsVisibleTo Include="DocSearch" />
+    <InternalsVisibleTo Include="DocSearch.Tests" />
+  </ItemGroup>
+
+</Project>
