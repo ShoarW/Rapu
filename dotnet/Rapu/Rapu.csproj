@@ -21,6 +21,9 @@
     <PackageTags>search;full-text;search-engine;inverted-index;facets;autocomplete;typo-tolerance</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/ShoarW/Rapu</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ShoarW/Rapu.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
